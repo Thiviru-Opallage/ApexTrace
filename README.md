@@ -2,6 +2,8 @@
 
 ApexTrace is a Formula 1 qualifying telemetry workbench. Reconstruct circuits from FastF1 position samples, compare drivers over distance, and study how speed, pedals and gears change through a lap.
 
+![ApexTrace lap analysis dashboard with a speed-coloured circuit map and telemetry inspector](assets/apextrace-dashboard.webp)
+
 ## Run locally
 
 Requires Python 3.11–3.14. From the repository root, create and activate a virtual environment, install the project, and run Streamlit.
