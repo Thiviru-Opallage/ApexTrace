@@ -1,0 +1,151 @@
+:root {
+  --surface: #111b27;
+  --line: #293749;
+  --muted: #a5b4c5;
+  --accent: #c9f970;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+header[data-testid="stHeader"] { display: none; }
+[data-testid="stAppViewContainer"] { background: #0b1119; }
+[data-testid="stMainBlockContainer"] {
+  max-width: 1480px;
+  padding: 1.4rem clamp(1rem, 3.35vw, 3.5rem) 3rem;
+}
+.brand-bar, .brand, .hero-meta, .source-tag {
+  display: flex;
+  align-items: center;
+}
+.brand-bar {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 0 0 17px;
+  gap: 12px;
+}
+.brand {
+  gap: 11px;
+  font-size: 20px;
+  font-weight: 850;
+  letter-spacing: -.05em;
+}
+.brand-mark {
+  display: inline-block;
+  width: 26px;
+  height: 16px;
+  transform: skew(-26deg);
+  background: linear-gradient(90deg, var(--accent) 0 23%, transparent 23% 35%,
+    var(--accent) 35% 61%, transparent 61% 73%, var(--accent) 73% 100%);
+}
+.source-tag {
+  gap: 8px;
+  color: var(--muted);
+  font: 600 12px ui-monospace, Consolas, monospace;
+}
+.source-tag::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.hero { padding: 5px 0 1px; }
+.hero-meta {
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--accent);
+  font: 650 12px ui-monospace, Consolas, monospace;
+  letter-spacing: .05em;
+}
+.hero h1 {
+  font-family: "Arial Narrow", "Segoe UI", sans-serif;
+  font-size: clamp(2.2rem, 4.7vw, 4.55rem);
+  line-height: 1.03;
+  letter-spacing: -.07em;
+  font-weight: 850;
+  margin: 7px 0 8px;
+  overflow-wrap: anywhere;
+}
+.hero p { color: var(--muted); margin: 0; font-size: 15px; }
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 1px;
+  overflow: hidden;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.kpi {
+  background: var(--surface);
+  min-width: 0;
+  padding: 13px clamp(10px,1.45vw,23px) 14px;
+}
+.kpi:first-child { box-shadow: inset 0 2px var(--accent); }
+.kpi-label { color: var(--muted); font-size: 13px; font-weight: 600; }
+.kpi-value {
+  display: block;
+  white-space: nowrap;
+  font: 700 clamp(19px, 2.15vw, 35px)/1.27 ui-monospace, Consolas, monospace;
+  letter-spacing: -.075em;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-unit { color: var(--muted); font-size: .48em; letter-spacing: 0; padding-left: .28em; }
+div[data-testid="stVerticalBlockBorderWrapper"] > div { border-color: var(--line); }
+.st-key-map_panel, .st-key-inspection, .st-key-session_controls {
+  background: var(--surface);
+  border-radius: 10px;
+}
+.st-key-map_panel [data-testid="stPlotlyChart"] {
+  background: #0d1722;
+  border: 1px solid #233346;
+  border-radius: 8px;
+}
+.st-key-map_panel .js-line { stroke-linecap: round; stroke-linejoin: round; }
+.inspector-grid {
+  margin: 2px 0 10px;
+  border-top: 1px solid var(--line);
+}
+.inspect-row {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+.inspect-row b {
+  color: #edf2f8;
+  font: 650 14px ui-monospace, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.panel-heading { margin: 0; font-size: 21px; font-weight: 760; letter-spacing: -.025em; }
+[data-testid="stWidgetLabel"] p { font-weight: 650; }
+[data-testid="stButtonGroup"] button,
+[data-testid="stButton"] button, [data-testid="stDownloadButton"] button {
+  min-height: 44px;
+  transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out);
+}
+[data-testid="stSelectbox"] [data-baseweb="select"] > div { min-height: 44px; }
+[data-testid="stButtonGroup"] button:focus-visible,
+[data-testid="stButton"] button:focus-visible,
+[data-testid="stDownloadButton"] button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (max-width: 768px) {
+  [data-testid="stMainBlockContainer"] { padding-top: 1rem; }
+  .st-key-driver-controls [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+  }
+  .metric-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .kpi-value { font-size: clamp(20px, 5.4vw, 28px); }
+  .brand-bar { padding-bottom: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-testid="stButtonGroup"] button,
+  [data-testid="stButton"] button, [data-testid="stDownloadButton"] button { transition: none; }
+}
