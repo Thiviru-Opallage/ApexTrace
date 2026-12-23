@@ -196,41 +196,12 @@ def lap_inspector(reference: LapTrace, comparison: LapTrace | None, identity: st
         ]
     )
     map_col, info_col = st.columns([2.35, 1], gap="medium")
-    with info_col, st.container(border=True, key="inspection"):
-        st.html('<h2 class="panel-heading">Lap inspector</h2>')
-        st.caption("Move the cursor to inspect a point on the circuit.")
-        distance = st.slider(
-            "Distance from start (m)", 0, length, 0, step=1, key=f"cursor-{identity}"
-        )
-        cursor = int((frame["distance"] - distance).abs().idxmin())
-        point = frame.iloc[cursor]
-        rows = (
-            ("Elapsed", f"{point.time:.3f} s"),
-            ("Speed", f"{point.speed:.0f} km/h"),
-            ("Throttle", f"{point.throttle:.0f}%"),
-            ("Brake", "Applied" if point.brake else "Released"),
-            ("Gear", f"{point.gear}"),
-            ("Acceleration", f"{point.acceleration:+.1f} m/s²"),
-        )
-        st.html(
-            '<div class="inspector-grid">'
-            + "".join(
-                f'<div class="inspect-row"><span>{label}</span><b>{value}</b></div>'
-                for label, value in rows
-            )
-            + "</div>"
-        )
-        region = st.slider(
-            "Section range (m)", 0, length, (0, length), step=1, key=f"region-{identity}"
-        )
-        st.caption("The selected range is highlighted on the map and zoomed in the trace.")
-        st.download_button(
-            "Download lap CSV",
-            frame.to_csv(index=False).encode(),
-            file_name=f"apextrace-{reference.driver.lower()}-lap-{reference.number}.csv",
-            mime="text/csv",
-            width="stretch",
-        )
+    cursor_key = f"cursor-{identity}"
+    region_key = f"region-{identity}"
+    distance = st.session_state.get(cursor_key, 0)
+    region = st.session_state.get(region_key, (0, length))
+    cursor = int((frame["distance"] - distance).abs().idxmin())
+    point = frame.iloc[cursor]
     with map_col, st.container(border=True, key="map_panel"):
         st.html('<h2 class="panel-heading">Circuit map</h2>')
         layer = (
@@ -255,6 +226,35 @@ def lap_inspector(reference: LapTrace, comparison: LapTrace | None, identity: st
             "track-map",
         )
         st.caption("Public position samples · Local planar view · Approximate track geometry")
+    with info_col, st.container(border=True, key="inspection"):
+        st.html('<h2 class="panel-heading">Lap inspector</h2>')
+        st.caption("Move the cursor to inspect a point on the circuit.")
+        st.slider("Distance from start (m)", 0, length, 0, step=1, key=cursor_key)
+        rows = (
+            ("Elapsed", f"{point.time:.3f} s"),
+            ("Speed", f"{point.speed:.0f} km/h"),
+            ("Throttle", f"{point.throttle:.0f}%"),
+            ("Brake", "Applied" if point.brake else "Released"),
+            ("Gear", f"{point.gear}"),
+            ("Acceleration", f"{point.acceleration:+.1f} m/s²"),
+        )
+        st.html(
+            '<div class="inspector-grid">'
+            + "".join(
+                f'<div class="inspect-row"><span>{label}</span><b>{value}</b></div>'
+                for label, value in rows
+            )
+            + "</div>"
+        )
+        st.slider("Section range (m)", 0, length, (0, length), step=1, key=region_key)
+        st.caption("The selected range is highlighted on the map and zoomed in the trace.")
+        st.download_button(
+            "Download lap CSV",
+            frame.to_csv(index=False).encode(),
+            file_name=f"apextrace-{reference.driver.lower()}-lap-{reference.number}.csv",
+            mime="text/csv",
+            width="stretch",
+        )
     st.subheader("Telemetry by distance")
     channels = [*LAYERS, "Time delta"] if comparison else list(LAYERS)
     channel = (
